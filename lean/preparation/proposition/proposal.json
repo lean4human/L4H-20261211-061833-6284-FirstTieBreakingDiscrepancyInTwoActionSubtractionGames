@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Two players alternate removing tokens from a single heap. The allowed removals form the set $S=\\{s_2,s_1\\}$. A move of size $s\\in S$ is legal at heap size $t\\in\\mathbb{N}_0$ when $s\\le t$.",
+      "id": "legal-removals",
+      "lean_fragment": "[smaller, larger].foldl (fun (best : ℕ × ℕ) removed =>\n          if 0 < removed ∧ removed ≤ remaining then",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The pure subgame-perfect equilibrium payoff pair $o_X(t)$ records the additional totals from heap $t$ for the player to move and the other player, in that order. The convention $X=\\mathrm{FvF}$ means both players break ties by maximizing the other player's total. The convention $X=\\mathrm{AvA}$ means both break ties by minimizing it. If no move is legal, the pair is $(0,0)$. For a legal move $s$, if $o_X(t-s)=(a,b)$, the candidate pair at $t$ is $(s+b,a)$ because the players exchange roles.",
+      "id": "ordered-payoff-recursion",
+      "lean_fragment": "Nat.rec (motive := fun _ => ℕ → ℕ × ℕ) (fun _ => (0, 0))\n      (fun _ previous remaining =>\n        [smaller, larger].foldl (fun (best : ℕ × ℕ) removed =>\n          if 0 < removed ∧ removed ≤ remaining then\n            let continuation := previous (remaining - removed)\n            let candidate := (removed + continuation.2, continuation.1)\n            if best.1 < candidate.1 ∨\n                (best.1 = candidate.1 ∧\n                  ((friendly = true ∧ best.2 < candidate.2) ∨\n                    (friendly = false ∧ candidate.2 < best.2))) then\n              candidate\n            else\n              best\n          else\n            best) (0, 0))\n      heap heap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The convention $X=\\mathrm{FvF}$ means both players break ties by maximizing the other player's total. The convention $X=\\mathrm{AvA}$ means both break ties by minimizing it. If no move is legal, the pair is $(0,0)$. For a legal move $s$, if $o_X(t-s)=(a,b)$, the candidate pair at $t$ is $(s+b,a)$ because the players exchange roles. Choose a candidate with the largest first coordinate and then apply the tie-breaking convention to its second coordinate.",
+      "id": "tie-breaking",
+      "lean_fragment": "if best.1 < candidate.1 ∨\n                (best.1 = candidate.1 ∧\n                  ((friendly = true ∧ best.2 < candidate.2) ∨\n                    (friendly = false ∧ candidate.2 < best.2))) then\n              candidate\n            else\n              best",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of positive integers $s_2,s_1$ with $s_2<s_1<2s_2$",
+      "id": "non-dominant-action-domain",
+      "lean_fragment": "∀ smaller larger : ℕ,\n    0 < smaller → smaller < larger → larger < 2 * smaller →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "suppose that $\\frac{s_1}{s_2}\\ne\\frac{k+1}{k}$ for every positive integer $k$.",
+      "id": "exceptional-ratios",
+      "lean_fragment": "(∀ k : ℕ, 0 < k → k * larger ≠ (k + 1) * smaller) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that there is a positive integer $n$ satisfying\n$$\n\\frac{n+1}{n}>\\frac{s_1}{s_2}>\\frac{n+2}{n+1}\n$$\nsuch that",
+      "id": "parameter-interval",
+      "lean_fragment": "∃ n h : ℕ,\n      0 < n ∧\n      n * larger < (n + 1) * smaller ∧\n      (n + 2) * smaller < (n + 1) * larger ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is\n$$\nh=(n+2)s_2+ns_1.\n$$\nThus $o_{\\mathrm{FvF}}(h)\\ne o_{\\mathrm{AvA}}(h)$",
+      "id": "specified-discrepancy",
+      "lean_fragment": "h = (n + 2) * smaller + n * larger ∧\n      outcome smaller larger true h ≠ outcome smaller larger false h ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $o_{\\mathrm{FvF}}(m)=o_{\\mathrm{AvA}}(m)$ for every $m\\in\\mathbb{N}_0$ with $m<h$.",
+      "id": "least-heap",
+      "lean_fragment": "(∀ m : ℕ, m < h → outcome smaller larger true m = outcome smaller larger false m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54e472de7b05c67c84e4d1af4e7eea1451a5e6fe",
+  "reading": {
+    "en": {
+      "contribution": "The target uses backward induction to encode the two uniform conventions. It asks whether, for every eligible pair of removals, the first differing heap is the smaller removal multiplied by the parameter increased by two, plus the larger removal multiplied by the parameter. The parameter is the integer part of the smaller removal divided by the difference of the removals.",
+      "credit": "Anjali Bhagat, Tanmay Kulkarni, Urban Larsson, and Divya Murali proposed the first-discrepancy formula as Conjecture Twelve in Section Four of the second arXiv version. Their Definition Two supplies the payoff rules, and their table and figure illustrate the discrepancy numerically.",
+      "motivation": "Two players alternate removing tokens, each trying to maximize their own total. When optimal moves tie on that total, the choice can change the other player’s payoff. The conjecture asks when that effect first appears for two allowed removals in the specified ratio range.",
+      "statement": "For every pair of positive integers $s_2,s_1$ with $s_2<s_1<2s_2$, suppose that $\\frac{s_1}{s_2}\\ne\\frac{k+1}{k}$ for every positive integer $k$. The conjecture asserts that there is a positive integer $n$ satisfying\n$$\n\\frac{n+1}{n}>\\frac{s_1}{s_2}>\\frac{n+2}{n+1}\n$$\nsuch that the least heap size at which the ordered payoff pairs for $\\mathrm{FvF}$ and $\\mathrm{AvA}$ differ is\n$$\nh=(n+2)s_2+ns_1.\n$$\nThus $o_{\\mathrm{FvF}}(h)\\ne o_{\\mathrm{AvA}}(h)$, and $o_{\\mathrm{FvF}}(m)=o_{\\mathrm{AvA}}(m)$ for every $m\\in\\mathbb{N}_0$ with $m<h$.",
+      "title": "The first tie-breaking discrepancy in two-action subtraction games"
+    },
+    "zh": {
+      "contribution": "目标用逆向归纳给出双方均友善和双方均对抗的收益。对每对满足条件的取数，它要求首次差异堆等于两个乘积之和，即较小取数乘以参数加二所得的数，以及较大取数乘以该参数。参数是较小取数除以两取数之差所得的整数部分。",
+      "credit": "Anjali Bhagat、Tanmay Kulkarni、Urban Larsson 和 Divya Murali 在 arXiv 第二版第四节的猜想十二提出首次差异公式，在定义二给出收益规则，并用表一和图一展示数值实例。",
+      "motivation": "两名玩家轮流取筹码，各自最大化自己的累计收益。最优动作并列时，如何选取动作可能改变另一名玩家的收益。原文询问，在指定的比率范围内，两种平局规则何时首次产生不同收益。",
+      "statement": "对任意满足 $s_2<s_1<2s_2$ 的正整数 $s_2,s_1$，假设对每个正整数 $k$ 都有 $\\frac{s_1}{s_2}\\ne\\frac{k+1}{k}$。猜想断言存在正整数 $n$ 满足\n$$\n\\frac{n+1}{n}>\\frac{s_1}{s_2}>\\frac{n+2}{n+1},\n$$\n使得 $\\mathrm{FvF}$ 与 $\\mathrm{AvA}$ 的有序收益对首次出现差异的最小堆大小为\n$$\nh=(n+2)s_2+ns_1.\n$$\n即 $o_{\\mathrm{FvF}}(h)\\ne o_{\\mathrm{AvA}}(h)$，且对每个满足 $m<h$ 的 $m\\in\\mathbb{N}_0$，都有 $o_{\\mathrm{FvF}}(m)=o_{\\mathrm{AvA}}(m)$。",
+      "title": "两动作减法游戏中两种平局规则的首次收益差异"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061833-6284-FirstTieBreakingDiscrepancyInTwoActionSubtractionGames",
+  "review_scope": {
+    "boundary_cases": "Equal removals, zero removals and the dominant regime are outside the hypotheses. Exceptional ratio boundaries are excluded. A heap below the smaller removal yields two zero payoffs, and a move equal to the current heap is legal.",
+    "correspondence": {
+      "conclusion": "There is a positive integer parameter in the stated strict ratio interval and a heap given by equation five. The outcomes differ there and agree at every smaller natural heap.",
+      "correspondence": "The Lean pair is ordered from the mover’s perspective. The natural product comparisons are obtained by multiplying by positive denominators. The final disequality and universal equality express the least distinguishing heap.",
+      "definitions": "A legal positive removal gives a smaller heap and exchanges the player roles. The mover ranks candidate payoff pairs by their own payoff first, maximizing or minimizing the other payoff on ties according to the uniform convention. Both payoffs are zero when play has ended.",
+      "hypotheses": "The smaller and larger removals are strictly ordered positive integers and the larger is less than twice the smaller. Their ratio excludes the ratio of each positive integer increased by one to itself.",
+      "reviewer": "site-review-wEgZzSFN60bboUNuyUjVSfo3XY_lgJsCkF1JYu3OaN4",
+      "scope": "The proposition registers the authors’ independently numbered Conjecture Twelve on two moves. The two-move coordinatewise comparison, the all-heap equality conjecture for exceptional ratios, and the mixed-convention deviation question address distinct assertions.",
+      "source_statement": "Conjecture Twelve and equation five in Section Four, page ten of the fixed second arXiv version, ask for the least heap where the friendly and antagonistic payoff pairs differ. The note on page eleven identifies the parameter, and Definition Two on pages four and five supplies the outcome."
+    },
+    "dependencies": "Definition Two and the four-case convention setup supply the intended recurrence. The target uses Mathlib, the natural-number recursor and a fold over the two removals. The recurrence uses no imported result about a discrepancy.",
+    "domains": "The moves and the two ratio indices are positive natural numbers. Heap sizes include zero and the ordered payoff coordinates count tokens. The Boolean selects either of the two homogeneous conventions throughout play.",
+    "nonvacuity": "Table One gives removals three and five, parameter one and first heap fourteen. Both conventions have mover payoff eight there, with other payoffs six and five. The table lists equal outcomes at all earlier heaps.",
+    "preparer": "site-publication-54e472de7b05c67c84e4d1af4e7eea1451a5e6fe",
+    "reviewer": "site-review-wEgZzSFN60bboUNuyUjVSfo3XY_lgJsCkF1JYu3OaN4",
+    "source_sha256": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc",
+    "target_digest": "690ab509c8fe5b9b6b235e1693a88ed5556a9438cc564fa1e04244b887fa2f65"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anjali Bhagat",
+      "Tanmay Kulkarni",
+      "Urban Larsson",
+      "Divya Murali"
+    ],
+    "locator": "Section Four, page ten, Conjecture Twelve and equation five, with the note on page eleven. The outcome function is given in Definition Two on pages four and five.",
+    "path": "README.md",
+    "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali posed the conjecture and gave its first-discrepancy formula. Their numerical results are illustrated in Figure One.",
+    "revision": "54e472de7b05c67c84e4d1af4e7eea1451a5e6fe",
+    "sha256": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc"
+  },
+  "source_digest": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc",
+  "sources": {
+    "README.md": {
+      "sha256": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let outcome := fun (smaller larger : ℕ) (friendly : Bool) (heap : ℕ) =>\n    Nat.rec (motive := fun _ => ℕ → ℕ × ℕ) (fun _ => (0, 0))\n      (fun _ previous remaining =>\n        [smaller, larger].foldl (fun (best : ℕ × ℕ) removed =>\n          if 0 < removed ∧ removed ≤ remaining then\n            let continuation := previous (remaining - removed)\n            let candidate := (removed + continuation.2, continuation.1)\n            if best.1 < candidate.1 ∨\n                (best.1 = candidate.1 ∧\n                  ((friendly = true ∧ best.2 < candidate.2) ∨\n                    (friendly = false ∧ candidate.2 < best.2))) then\n              candidate\n            else\n              best\n          else\n            best) (0, 0))\n      heap heap\n  ∀ smaller larger : ℕ,\n    0 < smaller → smaller < larger → larger < 2 * smaller →\n    (∀ k : ℕ, 0 < k → k * larger ≠ (k + 1) * smaller) →\n    ∃ n h : ℕ,\n      0 < n ∧\n      n * larger < (n + 1) * smaller ∧\n      (n + 2) * smaller < (n + 1) * larger ∧\n      h = (n + 2) * smaller + n * larger ∧\n      outcome smaller larger true h ≠ outcome smaller larger false h ∧\n      (∀ m : ℕ, m < h → outcome smaller larger true m = outcome smaller larger false m)\n",
+    "state": "preparing",
+    "target_digest": "690ab509c8fe5b9b6b235e1693a88ed5556a9438cc564fa1e04244b887fa2f65"
+  },
+  "target_id": "proposition"
+}
