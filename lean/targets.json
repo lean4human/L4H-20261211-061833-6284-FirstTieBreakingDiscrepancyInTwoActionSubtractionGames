@@ -24,6 +24,30 @@
           "value": "对满足指定比率条件的两动作减法游戏，精确确定两种统一平局规则首次产生不同收益的堆大小。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal removals, zero removals and the dominant regime are outside the hypotheses. Exceptional ratio boundaries are excluded. A heap below the smaller removal yields two zero payoffs, and a move equal to the current heap is legal.",
+        "correspondence": {
+          "conclusion": "There is a positive integer parameter in the stated strict ratio interval and a heap given by equation five. The outcomes differ there and agree at every smaller natural heap.",
+          "correspondence": "The Lean pair is ordered from the mover’s perspective. The natural product comparisons are obtained by multiplying by positive denominators. The final disequality and universal equality express the least distinguishing heap.",
+          "definitions": "A legal positive removal gives a smaller heap and exchanges the player roles. The mover ranks candidate payoff pairs by their own payoff first, maximizing or minimizing the other payoff on ties according to the uniform convention. Both payoffs are zero when play has ended.",
+          "hypotheses": "The smaller and larger removals are strictly ordered positive integers and the larger is less than twice the smaller. Their ratio excludes the ratio of each positive integer increased by one to itself.",
+          "reviewer": "site-review-wEgZzSFN60bboUNuyUjVSfo3XY_lgJsCkF1JYu3OaN4",
+          "scope": "The proposition registers the authors’ independently numbered Conjecture Twelve on two moves. The two-move coordinatewise comparison, the all-heap equality conjecture for exceptional ratios, and the mixed-convention deviation question address distinct assertions.",
+          "source_statement": "Conjecture Twelve and equation five in Section Four, page ten of the fixed second arXiv version, ask for the least heap where the friendly and antagonistic payoff pairs differ. The note on page eleven identifies the parameter, and Definition Two on pages four and five supplies the outcome."
+        },
+        "dependencies": "Definition Two and the four-case convention setup supply the intended recurrence. The target uses Mathlib, the natural-number recursor and a fold over the two removals. The recurrence uses no imported result about a discrepancy.",
+        "domains": "The moves and the two ratio indices are positive natural numbers. Heap sizes include zero and the ordered payoff coordinates count tokens. The Boolean selects either of the two homogeneous conventions throughout play.",
+        "evidence": {
+          "audit_sha256": "3b350910a0ac9eaae69428d3822912c3938d90cf3638e7b9489181c40fafcde8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a4d14eea95291a36dafa540ee8d28b02baa6fde9d0619ae9fb17c5e589523e77"
+        },
+        "nonvacuity": "Table One gives removals three and five, parameter one and first heap fourteen. Both conventions have mover payoff eight there, with other payoffs six and five. The table lists equal outcomes at all earlier heaps.",
+        "preparer": "site-publication-54e472de7b05c67c84e4d1af4e7eea1451a5e6fe",
+        "reviewer": "site-review-wEgZzSFN60bboUNuyUjVSfo3XY_lgJsCkF1JYu3OaN4",
+        "source_sha256": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc",
+        "target_digest": "690ab509c8fe5b9b6b235e1693a88ed5556a9438cc564fa1e04244b887fa2f65"
+      },
       "source": {
         "authors": [
           "Anjali Bhagat",
@@ -37,7 +61,7 @@
         "revision": "54e472de7b05c67c84e4d1af4e7eea1451a5e6fe",
         "sha256": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "690ab509c8fe5b9b6b235e1693a88ed5556a9438cc564fa1e04244b887fa2f65"
     }
   }
