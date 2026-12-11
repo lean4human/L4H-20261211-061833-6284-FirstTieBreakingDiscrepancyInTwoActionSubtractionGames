@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-061833-6284-FirstTieBreakingDiscrepancyInTwoActionSubtractionGames",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $s_2,s_1$ with $s_2<s_1<2s_2$, suppose that $\\frac{s_1}{s_2}\\ne\\frac{k+1}{k}$ for every positive integer $k$. The conjecture asserts that there is a positive integer $n$ satisfying\n$$\n\\frac{n+1}{n}>\\frac{s_1}{s_2}>\\frac{n+2}{n+1}\n$$\nsuch that the least heap size at which the ordered payoff pairs for $\\mathrm{FvF}$ and $\\mathrm{AvA}$ differ is\n$$\nh=(n+2)s_2+ns_1.\n$$\nThus $o_{\\mathrm{FvF}}(h)\\ne o_{\\mathrm{AvA}}(h)$, and $o_{\\mathrm{FvF}}(m)=o_{\\mathrm{AvA}}(m)$ for every $m\\in\\mathbb{N}_0$ with $m<h$.",
+          "title": "The first tie-breaking discrepancy in two-action subtraction games",
+          "value": "Determines the exact first heap size at which the two uniform tie-breaking conventions yield different payoffs for the specified two-action subtraction games."
+        },
+        "zh": {
+          "statement": "对任意满足 $s_2<s_1<2s_2$ 的正整数 $s_2,s_1$，假设对每个正整数 $k$ 都有 $\\frac{s_1}{s_2}\\ne\\frac{k+1}{k}$。猜想断言存在正整数 $n$ 满足\n$$\n\\frac{n+1}{n}>\\frac{s_1}{s_2}>\\frac{n+2}{n+1},\n$$\n使得 $\\mathrm{FvF}$ 与 $\\mathrm{AvA}$ 的有序收益对首次出现差异的最小堆大小为\n$$\nh=(n+2)s_2+ns_1.\n$$\n即 $o_{\\mathrm{FvF}}(h)\\ne o_{\\mathrm{AvA}}(h)$，且对每个满足 $m<h$ 的 $m\\in\\mathbb{N}_0$，都有 $o_{\\mathrm{FvF}}(m)=o_{\\mathrm{AvA}}(m)$。",
+          "title": "两动作减法游戏中两种平局规则的首次收益差异",
+          "value": "对满足指定比率条件的两动作减法游戏，精确确定两种统一平局规则首次产生不同收益的堆大小。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anjali Bhagat",
+          "Tanmay Kulkarni",
+          "Urban Larsson",
+          "Divya Murali"
+        ],
+        "locator": "Section Four, page ten, Conjecture Twelve and equation five, with the note on page eleven. The outcome function is given in Definition Two on pages four and five.",
+        "path": "README.md",
+        "prior_credit": "Bhagat, Kulkarni, Larsson, and Murali posed the conjecture and gave its first-discrepancy formula. Their numerical results are illustrated in Figure One.",
+        "revision": "54e472de7b05c67c84e4d1af4e7eea1451a5e6fe",
+        "sha256": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc"
+      },
+      "state": "preparing",
+      "target_digest": "690ab509c8fe5b9b6b235e1693a88ed5556a9438cc564fa1e04244b887fa2f65"
+    }
+  }
 }
