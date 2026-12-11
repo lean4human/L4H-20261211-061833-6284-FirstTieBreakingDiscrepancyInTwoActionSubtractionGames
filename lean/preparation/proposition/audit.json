@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A removal equal to the heap is legal. At heap zero the positivity check leaves the candidate set empty.",
+      "clause": "legal-removals",
+      "conclusion": "The fold evaluates every legal move once and supplies precisely the candidates for backward induction.",
+      "definitions": "The ordered list enumerates the set of allowed removals because the outer hypotheses make its two members distinct.",
+      "dependencies": "Definition Two describes the legal moves as the intersection with the positive integers up to the current heap.",
+      "hypotheses": "The guard admits a removal only when it is positive and at most the remaining number of tokens.",
+      "nonvacuity": "In the authors’ example a heap of four admits the smaller removal, and a heap of five admits both.",
+      "quantifiers": "At each natural heap the fold considers each of the two specified removals.",
+      "scope_and_credit": "This move domain is the two-action specialization of the original authors’ game in Definition Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no legal move the fold retains the zero pair. The zero-depth value agrees with this terminal payoff at heap zero.",
+      "clause": "ordered-payoff-recursion",
+      "conclusion": "The construction gives the ordered mover and other payoff totals for each reachable heap under the same uniform convention.",
+      "definitions": "The continuation’s second coordinate belongs to the current mover after the role exchange. The removed tokens are added to that coordinate and the continuation’s first coordinate becomes the other payoff.",
+      "dependencies": "The two conventions are each fixed by the dual operation in Section Two. The role exchange is implemented by taking the continuation coordinates in the opposite order.",
+      "hypotheses": "Every legal removal is strictly positive, so each continuation decreases the heap by at least one. The initial heap therefore supplies enough recursion steps for every reachable continuation.",
+      "nonvacuity": "With removals three and five, heap three takes three tokens to leave the zero heap, giving three for the mover and zero for the other player.",
+      "quantifiers": "The recursor constructs a function of the remaining heap at each depth and uses the initial heap for both arguments.",
+      "scope_and_credit": "The recurrence directly encodes the authors’ Definition Two for the two uniform conventions used in Conjecture Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If two candidates tie on both coordinates, either action gives the same pair. Every legal move gives a positive first coordinate and supersedes the initial zero pair.",
+      "clause": "tie-breaking",
+      "conclusion": "The fold chooses a payoff pair with maximum mover payoff and the other payoff prescribed by the selected tie-breaking convention.",
+      "definitions": "The friendly Boolean value ranks equal-own-payoff candidates by larger other payoff, and the antagonistic value ranks them by smaller other payoff.",
+      "dependencies": "The maximum of the first coordinate and the tie-breaking extrema for the second coordinate are the two stages of Definition Two.",
+      "hypotheses": "The comparison on the second coordinate is conditional on equality of first coordinates. A strict improvement of the mover’s coordinate takes precedence.",
+      "nonvacuity": "At heap fourteen for removals three and five, Table One has mover payoff eight in both conventions and records other payoffs six and five.",
+      "quantifiers": "At every nonterminal subgame the same convention is applied to all legal candidates, including after a role exchange.",
+      "scope_and_credit": "The Boolean represents both-friendly and both-antagonistic play. The authors use exactly those two conventions in Conjecture Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict guards exclude a zero move, equal moves and a larger move at least twice the smaller.",
+      "clause": "non-dominant-action-domain",
+      "conclusion": "For every admissible action pair the remaining implication asks for the first discrepancy asserted by the source.",
+      "definitions": "The variable named smaller is the paper’s smaller removal and the variable named larger is the paper’s larger removal.",
+      "dependencies": "Figure One specifies the increasing order of the two action sizes. Proposition Ten addresses the complementary dominant regime.",
+      "hypotheses": "Strict positivity of the smaller move and strict ordering imply positivity of both moves. The upper guard is the strict non-dominance condition.",
+      "nonvacuity": "The source example with removals three and five meets the strict ordering and strict upper bound.",
+      "quantifiers": "The outer universal quantifiers range over every ordered pair of natural removal sizes satisfying the guards.",
+      "scope_and_credit": "This is the non-dominant two-action domain of the authors’ Conjecture Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is outside the ratio’s domain. Equality on a positive-index boundary rules out the pair under this hypothesis.",
+      "clause": "exceptional-ratios",
+      "conclusion": "The implication proceeds to the conjectured first discrepancy only for pairs that pass every positive-index exclusion.",
+      "definitions": "The exceptional ratio is the quotient of a positive integer increased by one by that same integer.",
+      "dependencies": "The conversion uses cancellation of positive denominators and no assertion about the payoffs for those exceptional ratios.",
+      "hypotheses": "The smaller removal and the index are positive. Multiplying the two sides of the excluded equality by their positive denominators gives the natural products used in Lean.",
+      "nonvacuity": "With removals three and five, equality of the products would give twice the index equal to three, which has no natural solution.",
+      "quantifiers": "The exclusion is universal in the positive index for each fixed pair of moves, before the conclusion introduces its own parameter.",
+      "scope_and_credit": "Conjecture Eleven separately discusses the excluded ratios. Conjecture Twelve expressly quantifies over the pairs that avoid them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower and upper endpoints are both excluded. Positivity of the parameter prevents division by zero in the upper bound.",
+      "clause": "parameter-interval",
+      "conclusion": "The first inequality places the larger-to-smaller ratio below the upper bound and the second places it above the lower bound.",
+      "definitions": "The parameter is the index in the source’s two successive ratio bounds. The page eleven note identifies it as the integer part of the smaller move divided by the difference of the moves.",
+      "dependencies": "The parameter bounds come from the line below equation five. The note on page eleven follows from the same bounds and the positive difference between the moves.",
+      "hypotheses": "The two comparison denominators and the smaller move are positive. Cross multiplication preserves both strict directions, yielding the two inequalities in Lean.",
+      "nonvacuity": "For removals three and five, parameter one bounds the ratio strictly between three halves and two.",
+      "quantifiers": "For each eligible pair of removals there must exist a positive parameter and a natural heap satisfying the joint conclusion.",
+      "scope_and_credit": "The existential parameter reproduces the authors’ statement. The page eleven identification gives the same parameter and does not add a separate payoff obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive sizes and parameter make the exhibited heap positive. Both conventions are evaluated at that exact heap.",
+      "clause": "specified-discrepancy",
+      "conclusion": "The two ordered payoff pairs must differ at the specified heap. Equality of either coordinate is allowed when the other coordinate differs.",
+      "definitions": "Equation Five weights the smaller removal by the parameter increased by two, and the larger removal by the parameter itself.",
+      "dependencies": "The size equation is the authors’ Equation Five, and the two compared outcomes are the homogeneous instances of Definition Two.",
+      "hypotheses": "The parameter in the size equation lies in the strict interval and belongs to the pair of moves under the outer hypotheses.",
+      "nonvacuity": "Table One reports parameter one’s size fourteen for removals three and five, with ordered outcomes eight and six versus eight and five.",
+      "quantifiers": "The same existential heap and parameter are used in both the explicit size equation and the disequality of the outcomes.",
+      "scope_and_credit": "This is the original authors’ pointwise discrepancy assertion in Conjecture Twelve for each eligible action pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Heap zero is included when it lies below the exhibited heap. The exhibited heap itself is excluded from the earlier-heaps equality.",
+      "clause": "least-heap",
+      "conclusion": "Equality of the ordered pair imposes equality of both payoff coordinates before the specified heap.",
+      "definitions": "The original authors’ smallest distinguishing heap is characterized by differing there and having equal ordered payoff pairs everywhere earlier.",
+      "dependencies": "The least-heap reformulation uses the natural ordering of heap sizes and the disequality already stated at the exhibited heap.",
+      "hypotheses": "The only additional premise on the universally quantified comparison heap is that it is strictly smaller than the exhibited heap.",
+      "nonvacuity": "In Table One for removals three and five, each of the heaps from zero through thirteen has equal payoff pairs in the two conventions.",
+      "quantifiers": "The equality is universal over all natural heaps strictly smaller than the exhibited heap for the same fixed removals.",
+      "scope_and_credit": "This clause implements the phrase “The smallest such heap” in the original authors’ Conjecture Twelve, covering all earlier heaps.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a4d14eea95291a36dafa540ee8d28b02baa6fde9d0619ae9fb17c5e589523e77",
+  "repository": "lean4human/L4H-20261211-061833-6284-FirstTieBreakingDiscrepancyInTwoActionSubtractionGames",
+  "reviewer_operation": "site-review-wEgZzSFN60bboUNuyUjVSfo3XY_lgJsCkF1JYu3OaN4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen original statement captures Conjecture Twelve in Section Four by including the entire non-dominant positive two-action domain, every exceptional ratio exclusion, the strict bounds on the positive parameter, the size from Equation Five, differing ordered outcomes there and equality at every smaller natural heap. The frozen definitions instantiate Definition Two for the two self-dual conventions, including legal removals, swapped payoff roles, own-payoff priority and the appropriate second-coordinate order on a tie. The page eleven note singles out the same parameter already specified by the bounds. Table One and Figure One are numerical evidence for the original conjecture. The fixed Trureturing declarations for Conjecture Four and Problem Six concern different propositions.",
+  "source_digest": "6a5e75321d3646c8ac73ef8ec56f9dcb1e4c45afb295d7ffb52b6f6b93e603dc",
+  "target_id": "proposition"
+}
